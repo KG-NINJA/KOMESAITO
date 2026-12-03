@@ -46,8 +46,8 @@ function game() {
     setAttribute(key, value) {
       this.attributes[key] = value;
     }
-    closest() {
-      return this.tag ? this : null;
+    closest(selectors) {
+      return selectors.split(',').map(s => s.trim()).includes(this.tag) ? this : null;
     }
     getContext() {
       return context;
@@ -109,7 +109,7 @@ function game() {
     key(key, editing = false) {
       events.get("keydown")({
         key,
-        target: new Element(editing ? "textarea" : ""),
+        target: new Element(typeof editing === 'string' ? editing : editing ? "textarea" : ""),
         preventDefault() {},
       });
     },
@@ -157,6 +157,14 @@ test("typing shortcuts in an AI editor does not control or reset the game", () =
   assert.equal(g.el("tick-count").textContent, "0011");
   g.key("r");
   assert.equal(g.el("tick-count").textContent, "0000");
+});
+
+test('letter shortcuts work after button focus without hijacking native Space', () => {
+  const g = game();
+  g.key('s', 'button'); assert.equal(g.el('tick-count').textContent, '0001');
+  g.key('r', 'button'); assert.equal(g.el('tick-count').textContent, '0000');
+  g.key(' ', 'button'); assert.equal(g.intervals.size, 0);
+  g.key('a', 'button'); assert.equal(g.intervals.size, 1);
 });
 
 test("invalid AI leaves the match intact; valid AI respects auto play", () => {

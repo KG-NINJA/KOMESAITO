@@ -421,17 +421,19 @@ else main();
 
 // Keyboard shortcuts for redundancy
 window.addEventListener("keydown", (e) => {
-  // Editing a strategy or using a form control must never trigger game shortcuts.
+  // Protect text entry, but keep letter shortcuts working after button clicks.
   if (
     e.target instanceof Element &&
     e.target.closest(
-      "textarea, input, select, button, a, summary, [contenteditable]",
+      "textarea, input, select, [contenteditable]",
     )
   )
     return;
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const k = e.key.toLowerCase();
   if (k === " ") {
+    // Space retains native activation for keyboard users on interactive controls.
+    if (e.target instanceof Element && e.target.closest("button, a, summary")) return;
     e.preventDefault();
     if (timer == null) {
       play();
