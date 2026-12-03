@@ -49,6 +49,10 @@ Simple browser MVP inspired by PC-8801 "COMSIGHT": two tanks on a 16x16 grid, Ca
 
 ## メモ
 - 外部依存なし。`src/` は TypeScript、実行は `dist/` の ES Modules
+- ブラウザで実行するコードは `dist/` を編集します（`src/` は初期MVPの参考実装）。`dist/` の変更後は `node scripts/build-bundle.mjs` で `file:` 用の `dist/bundle.js` も更新してください。
+- ローカルHTTP配信: リポジトリ直下で `python3 -m http.server 8000` を実行し、`http://localhost:8000` を開きます。ビルド・依存インストールは不要です。
+- キーボード: Spaceで再生/停止、Sで1 tick、Rでリセット、AでAI適用。エディタ入力中はショートカットは無効です。
+- 回帰チェック: `node --test tests/game.test.mjs`（Node.js 20以降、追加依存なし）。Canvasの見た目はブラウザで確認してください。
 - 小規模構成なので拡張しやすいです（ルール追加、武器・装甲、UI強化など）
 
 ## ライセンス / クレジット
