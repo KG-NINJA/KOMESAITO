@@ -217,7 +217,14 @@ test("draw at the tick limit stops playback, shows the result and can reset", ()
   assert.equal(g.el("result-title").textContent, "DRAW GAME");
   assert.equal(g.intervals.size, 0);
   assert.equal(g.el("btn-play").disabled, true);
+  g.click('btn-dismiss-result');
+  assert.equal(g.el('result-overlay').hidden, true);
+  assert.equal(g.el('tick-count').textContent, '1000');
+  assert.equal(g.el('arena-state').textContent, 'COMPLETE');
   g.click("btn-reset");
   assert.equal(g.el("result-overlay").hidden, true);
   assert.equal(g.el("btn-play").disabled, false);
+  g.click('btn-apply');
+  for (let i = 0; i < 999; i++) g.tick();
+  assert.equal(g.el('result-overlay').hidden, false);
 });

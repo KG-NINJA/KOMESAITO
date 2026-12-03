@@ -24,6 +24,7 @@ const tickMs = 480; // slowed to 1/3 speed
 let lastTickTime = performance.now();
 let prevState = null; // snapshot for interpolation
 let effects = []; // transient visual effects
+let resultDismissed = false;
 
 // Enemy AI presets (JSON programs)
 const ENEMY_PRESETS = {
@@ -130,7 +131,7 @@ function updateStatus() {
       : state.tick
         ? "一時停止中 — 次の一手を考えよう"
         : "出撃準備完了 — Playでバトル開始";
-  $("result-overlay").hidden = !over;
+  $("result-overlay").hidden = !over || resultDismissed;
   $("result-title").textContent =
     state.winner == null
       ? "DRAW GAME"
@@ -273,6 +274,7 @@ function reset() {
   rng = makeRng(1234);
   prevState = snapshot(state);
   effects = [];
+  resultDismissed = false;
   lastTickTime = performance.now();
   render();
 }
@@ -296,6 +298,10 @@ function applyAI() {
 }
 
 function wireUI() {
+  $("btn-dismiss-result").addEventListener("click", () => {
+    resultDismissed = true;
+    updateStatus();
+  });
   $("btn-play").addEventListener("click", play);
   $("btn-pause").addEventListener("click", stop);
   $("btn-step").addEventListener("click", doStep);
